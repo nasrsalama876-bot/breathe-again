@@ -589,6 +589,17 @@ footer .f-brand{font-size:14px;font-weight:800;color:var(--ink-soft);margin-bott
 .doc-call .dc-txt small{display:block;font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:1px}
 .doc-call .dc-arrow{flex:0 0 auto;display:grid;place-items:center;color:var(--accent)}
 .doc-call .dc-arrow svg{width:17px;height:17px}
+.doc-lines{display:grid;gap:8px;margin-top:10px}
+.doc-line{display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:18px;
+  background:color-mix(in srgb,var(--accent) 8%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+  transition:transform .16s ease}
+.doc-line:active{transform:scale(.985)}
+.doc-line .dl-num{flex:0 0 auto;font-size:14.5px;font-weight:900;letter-spacing:.2px;color:var(--accent-ink);
+  background:var(--grad);border-radius:10px;padding:4px 9px;direction:ltr;box-shadow:0 4px 12px var(--glow)}
+.doc-line .dl-txt{flex:1 1 auto;min-width:0}
+.doc-line .dl-txt b{display:block;font-size:14px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
+.doc-line .dl-txt small{display:block;font-size:11.5px;line-height:1.65;color:var(--ink-soft);margin-top:1px}
 
 .doc-head .h-ic.warn{width:36px;height:36px;background:transparent}
 .doc-head .h-ic.warn svg{width:34px;height:34px;color:var(--accent)}
@@ -1410,6 +1421,16 @@ ul,ol{margin:0;padding:0;list-style:none}
           <span class="dc-txt"><b>الإسعاف: ١٢٣</b><small>اضغط للاتصال</small></span>
           <span class="dc-arrow"><svg><use href="#i-arrow"/></svg></span>
         </a>
+        <div class="doc-lines">
+          <a class="doc-line" href="tel:16023">
+            <span class="dl-num">16023</span>
+            <span class="dl-txt"><b>خط مكافحة الإدمان</b><small>مجاني وسري — صندوق مكافحة وعلاج الإدمان والتعاطي</small></span>
+          </a>
+          <a class="doc-line" href="tel:16328">
+            <span class="dl-num">16328</span>
+            <span class="dl-txt"><b>خط الدعم النفسي</b><small>وزارة الصحة والسكان — مبادرة 100 مليون صحة</small></span>
+          </a>
+        </div>
       </div>
 
       <div class="card doc-card">
@@ -1473,6 +1494,8 @@ ul,ol{margin:0;padding:0;list-style:none}
           <li><a href="https://www.nhs.uk/conditions/insomnia/" target="_blank" rel="noopener">NHS · الأرق</a></li>
           <li><a href="https://www.nhs.uk/conditions/low-white-blood-cell-count/" target="_blank" rel="noopener">NHS · التهابات متكررة</a></li>
           <li><a href="https://eao.gov.eg/home" target="_blank" rel="noopener">هيئة الإسعاف المصرية</a></li>
+          <li><a href="http://drugcontrol.org.eg/HotlineContents/Details/1" target="_blank" rel="noopener">صندوق مكافحة وعلاج الإدمان والتعاطي · الخط الساخن 16023</a></li>
+          <li><a href="https://100millionseha.eg/happiness/contact" target="_blank" rel="noopener">وزارة الصحة والسكان · 100 مليون صحة — خط الدعم النفسي 16328</a></li>
           <li><a href="https://www.who.int/news-room/fact-sheets/detail/suicide" target="_blank" rel="noopener">WHO · الانتحار</a></li>
           <li><a href="https://www.who.int/news-room/fact-sheets/detail/alcohol" target="_blank" rel="noopener">WHO · الكحول</a></li>
         </ul>
