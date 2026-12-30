@@ -860,6 +860,90 @@ ul,ol{margin:0;padding:0;list-style:none}
 .craving-strip .txt small{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.5}
 .craving-strip .arrow{color:var(--accent);flex:0 0 auto;display:grid;place-items:center}
 .craving-strip .arrow svg{width:18px;height:18px}
+
+/* ============ SMOKE COUNTER ============ */
+#smoke{padding:4px 0 34px}
+.smoke-card{padding:16px 16px 14px;border-radius:24px}
+.smoke-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.smoke-kicker{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;
+  color:var(--accent);letter-spacing:.2px}
+.smoke-kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.smoke-mini{font-size:12px;font-weight:800;color:var(--ink-soft);padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);line-height:1;transition:background-color .18s ease}
+.smoke-mini:active{background:var(--bg-soft)}
+.smoke-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  min-height:54px;padding:14px 18px;border-radius:999px;
+  background:var(--grad);color:var(--accent-ink);box-shadow:0 10px 26px var(--glow);
+  font-size:16.5px;font-weight:800;letter-spacing:-.2px;
+  transition:transform .14s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+.smoke-btn:active{transform:scale(.975)}
+.smoke-btn svg{width:19px;height:19px;flex:0 0 auto}
+.smoke-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.smoke-stat{background:var(--bg-soft);border-radius:16px;padding:10px 8px 9px;text-align:center;
+  transition:background-color .35s ease;min-width:0}
+.smoke-n{display:block;font-size:25px;font-weight:900;letter-spacing:-.6px;line-height:1.25;
+  font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.smoke-n.money{font-size:19px;color:var(--accent);letter-spacing:-.3px}
+.smoke-l{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-top:3px;line-height:1.4}
+@keyframes smokeBump{0%{transform:scale(1)}38%{transform:scale(1.13)}100%{transform:scale(1)}}
+.smoke-n.bump{animation:smokeBump .34s ease}
+@media (prefers-reduced-motion:reduce){.smoke-n.bump{animation:none}}
+.smoke-proj{margin-top:10px;font-size:12.5px;line-height:1.75;color:var(--ink-soft);
+  background:color-mix(in srgb,var(--accent) 9%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);
+  border-radius:14px;padding:8px 12px 9px;transition:background-color .35s ease,border-color .35s ease;
+  text-align:center;text-wrap:pretty}
+.smoke-proj .k{display:block;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+.smoke-proj .v{display:block;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.75;margin-top:1px}
+.smoke-proj b{color:var(--accent);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.smoke-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+.smoke-note{font-size:10.5px;line-height:1.65;color:var(--ink-faint);margin-top:9px;text-align:center;
+  text-wrap:pretty}
+.smoke-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.smoke-reset{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--ink-faint);
+  padding:7px 11px;border-radius:999px;line-height:1;transition:background-color .18s ease,color .18s ease}
+.smoke-reset:active{background:var(--bg-soft)}
+.smoke-reset.armed{color:#C1443A;background:color-mix(in srgb,#C1443A 12%,transparent)}
+.smoke-mini{background:color-mix(in srgb,var(--accent) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);color:var(--accent)}
+.smoke-mini:active{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+
+/* ============ STEP ALTERNATIVE + WEAK-NOW + DONE REASON ============ */
+.ov-alt{margin-top:10px;font-size:12px;line-height:1.7;color:var(--ink-soft);max-width:32ch;
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:7px 12px;
+  text-align:center;transition:background-color .35s ease,border-color .35s ease}
+.alt-go{display:inline-block;margin-inline-start:5px;font-size:12px;font-weight:900;color:var(--accent);
+  text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
+.weak-btn{display:block;width:auto;margin:14px auto 0}
+.done-reason{margin-top:16px;text-align:center}
+.done-reason .lbl{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.4px}
+.done-reason .txt{font-size:19px;font-weight:900;line-height:1.75;color:var(--ink);
+  margin-top:5px;max-width:22ch;margin-inline:auto;text-wrap:balance}
+
+/* compact overlay on short screens (browser chrome takes height on phones) */
+.overlay-inner{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.btn[hidden]{display:none!important}
+@media (max-height:820px){
+  .orb-wrap{width:min(56vw,190px);margin:6px auto 2px}
+  .walk-art{width:min(52vw,168px);margin:4px auto}
+  .glass-art{width:78px;height:78px;margin:10px auto 2px}
+  .ov-time{font-size:36px;margin-top:10px}
+  .ov-desc{font-size:14px;line-height:1.8}
+  .ov-alt{margin-top:8px;padding:6px 10px;font-size:11.5px}
+  .ov-title{font-size:22px}
+  .ov-reason{font-size:12px;padding:6px 11px;margin-top:6px}
+}
+@media (max-height:700px){
+  .orb-wrap{width:min(44vw,152px);margin:4px auto 2px}
+  .walk-art{width:min(40vw,126px);margin:3px auto}
+  .glass-art{width:62px;height:62px;margin:8px auto 2px}
+  .ov-time{font-size:30px;margin-top:6px}
+  .ov-title{font-size:20px}
+  .ov-desc{font-size:13px;line-height:1.75}
+  .ov-alt{font-size:11px;padding:5px 9px;margin-top:6px}
+  .breath-phases{margin-top:2px}
+  .ov-body{gap:4px;padding:6px 0}
+}
 </style>
 </head>
 <body>
@@ -989,6 +1073,39 @@ ul,ol{margin:0;padding:0;list-style:none}
       <p class="btn-note">من غير تسجيل ومن غير بيانات. كل حاجة على تليفونك.</p>
     </section>
 
+    <section id="smoke">
+      <div class="card smoke-card">
+        <div class="smoke-top">
+          <span class="smoke-kicker"><span class="dot"></span>النهاردة</span>
+        </div>
+
+        <button class="smoke-btn" type="button" id="smokeBtn">
+          <svg><use href="#i-spark"/></svg>
+          <span>دخنت واحدة دلوقتي</span>
+        </button>
+
+        <div class="smoke-stats" aria-live="polite">
+          <div class="smoke-stat">
+            <span class="smoke-n" id="smokeCount">0</span>
+            <span class="smoke-l">عدد السجاير النهاردة</span>
+          </div>
+          <div class="smoke-stat">
+            <span class="smoke-n money" id="smokeMoney">0 جنيه</span>
+            <span class="smoke-l">الفلوس النهاردة</span>
+          </div>
+        </div>
+
+        <p class="smoke-proj" id="smokeProj">كل مرة بتدخن، دوس على الزرار. الرقم بيكبر لوحده.</p>
+
+        <div class="smoke-foot" id="smokeFoot" hidden>
+          <button class="smoke-mini" type="button" id="smokeUndo">ارجّع واحدة</button>
+          <button class="smoke-reset" type="button" id="smokeReset">صفّر اليوم</button>
+        </div>
+
+        <p class="smoke-note">الحساب على سعر العلبة في <a href="#calc">حاسبة الفلوس</a> (20 سيجارة في العلبة)</p>
+      </div>
+    </section>
+
         <section id="video">
       <div class="sec-head">
         <div class="sec-kicker"><span class="bar"></span>فيديو قصير</div>
@@ -1110,6 +1227,7 @@ ul,ol{margin:0;padding:0;list-style:none}
         <p class="reason-line" id="cravingReasonLine" hidden></p>
         <p class="reason-line" id="cravingReplLine" hidden></p>
       </div>
+      <button class="btn btn-line btn-sm weak-btn" type="button" id="openBreath">هضعف دلوقتي</button>
     </section>
 
     <section id="calc">
@@ -1700,6 +1818,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       <div class="ov-time-cap">الوقت الباقي</div>
       <div class="ov-time"><span id="t1">01:00</span></div>
       <div class="prog" style="width:100%"><i id="p1"></i></div>
+      <p class="ov-alt">مش عارف؟ <span class="alt-txt" id="alt1">اغسل وشك بميه ساقعة بدل منها.</span> <button class="alt-go" type="button" data-alt>عملته</button></p>
     </div>
 
     <!-- step 2: breathing -->
@@ -1713,6 +1832,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       </div>
       <div class="breath-phases"><span id="phIn" class="on">شهيق</span><span id="phOut">زفير</span></div>
       <div class="ov-time"><span id="t2">01:00</span></div>
+      <p class="ov-alt">مش عارف؟ <span class="alt-txt" id="alt2">اقفل عينيك واسمع حاجة بتحبها دقيقة بدل منها.</span> <button class="alt-go" type="button" data-alt>عملته</button></p>
     </div>
 
     <!-- step 3: walk -->
@@ -1721,13 +1841,18 @@ ul,ol{margin:0;padding:0;list-style:none}
       <p class="ov-desc">امشي في الأوضة، انزل الشارع، أو اطلع السلّم. الحركة بتقطع حلقة الرغبة.</p>
       <div class="walk-art"><svg><use href="#i-walk"/></svg></div>
       <div class="ov-time"><span id="t3">01:00</span></div>
+      <p class="ov-alt">مش عارف؟ <span class="alt-txt" id="alt3">قف مكانك وحرّك رجليك دقيقة بدل منها.</span> <button class="alt-go" type="button" data-alt>عملته</button></p>
     </div>
 
     <!-- done -->
     <div class="ov-body" id="step4" hidden>
       <div class="done-mark"><svg><use href="#i-check"/></svg></div>
-      <p class="ov-line" style="margin-top:16px">عدّت. كل مرة بتعدي بتبقى أسهل</p>
-      <p class="ov-sub">لو رجعت تاني بعد شوية، عادي. ارجع للتمرين من الأول.</p>
+      <div class="done-reason" id="ovDoneReason" hidden>
+        <p class="lbl">سببك</p>
+        <p class="txt" id="ovDoneReasonTxt"></p>
+      </div>
+      <p class="ov-line" id="ovDoneLine" style="margin-top:16px">عدّت. كل مرة بتعدي بتبقى أسهل</p>
+      <p class="ov-sub" id="ovDoneSub">لو رجعت تاني بعد شوية، عادي. ارجع للتمرين من الأول.</p>
     </div>
 
     <div class="ov-foot" id="ovFoot">
@@ -3458,12 +3583,13 @@ return qrcode;
   /* ================= CRAVING FLOW ================= */
   var overlay = $('#cravingOverlay');
   var ovStep = $('#ovStep'), ovFoot = $('#ovFoot'), ovFootDone = $('#ovFootDone');
+  var ovNextBtn = $('#ovNext'), ovSkipBtn = $('#ovSkip');
   var steps = [
     { dur: 60, timeEl: '#t1', progEl: '#p1' },
     { dur: 60, timeEl: '#t2' },
     { dur: 60, timeEl: '#t3' }
   ];
-  var cur = 0, endAt = 0, tickId = null, phaseId = null;
+  var cur = 0, endAt = 0, tickId = null, phaseId = null, ovMode = 'full';
 
   function fmt(s) {
     s = Math.max(0, s);
@@ -3510,6 +3636,7 @@ return qrcode;
   }
 
   function showStep(i) {
+    if (ovMode === 'breath' && i === 2) i = 3;
     cur = i;
     stopTimer();
     if (i !== 1) stopBreath();
@@ -3519,7 +3646,16 @@ return qrcode;
     }
     var finished = i >= 3;
     if (finished) chalCravingDone();
-    ovStep.textContent = finished ? 'خلصت التمرين' : 'خطوة ' + (i + 1) + ' من 3';
+    if (ovMode === 'breath') {
+      ovStep.textContent = finished ? 'خلصت' : 'دقيقة تنفّس';
+      if (ovNextBtn) ovNextBtn.textContent = 'خلصت';
+    } else {
+      ovStep.textContent = finished ? 'خلصت التمرين' : 'خطوة ' + (i + 1) + ' من 3';
+      if (ovNextBtn) ovNextBtn.textContent = 'الخطوة اللي بعدها';
+    }
+    if (ovSkipBtn) ovSkipBtn.hidden = (ovMode === 'breath');
+    var chipNow = $('#ovReason');
+    if (chipNow) chipNow.hidden = !reason || finished;
     ovFoot.hidden = finished;
     ovFootDone.hidden = !finished;
     if (!finished) {
@@ -3530,12 +3666,69 @@ return qrcode;
     if (body && body.scrollHeight > body.clientHeight) body.scrollTop = 0;
   }
 
+
+  /* ================= STEP ALTERNATIVES (rotating) ================= */
+  var ALT_KEY = 'ba-alt-last';
+  var ALT_BANK = [
+    '٥ دقايق وتبقى عدّت — الرغبة بتخلص لوحدها في ٣ لـ ٥ دقايق',
+    'نفس بطيء — شهيق ٤ ثواني وزفير ٦',
+    'كوباية ميه أو شاي',
+    'دقيقة حركة — مشي في البيت أو السلّم',
+    'حاجة تشغل إيدك وفمك — لبان بدون سكر',
+    'مكالمة قصيرة لحد',
+    'شوية بعيد عن مكان التدخين',
+    'ترجع لسببك اللي كتبته'
+  ];
+  var ALT_REASON = 'ترجع لسببك اللي كتبته';
+  var ALT_SKIP_FOR_STEP = {
+    1: ['كوباية ميه أو شاي'],
+    2: ['نفس بطيء — شهيق ٤ ثواني وزفير ٦'],
+    3: ['دقيقة حركة — مشي في البيت أو السلّم']
+  };
+
+  function pickAlts() {
+    var last = {};
+    try { last = JSON.parse(localStorage.getItem(ALT_KEY) || '{}') || {}; } catch (e) { last = {}; }
+    var picks = {}, used = {};
+    [1, 2, 3].forEach(function (k) {
+      var ban = ALT_SKIP_FOR_STEP[k] || [];
+      function ok(t) {
+        return ban.indexOf(t) < 0 && !used[t] && t !== last[k] && (t !== ALT_REASON || !!reason);
+      }
+      var pool = ALT_BANK.filter(ok);
+      if (!pool.length) pool = ALT_BANK.filter(function (t) { return ban.indexOf(t) < 0 && !used[t]; });
+      if (!pool.length) pool = ALT_BANK.slice();
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      picks[k] = pick;
+      used[pick] = true;
+    });
+    try { localStorage.setItem(ALT_KEY, JSON.stringify(picks)); } catch (e) {}
+    return picks;
+  }
+  function paintAlts(picks) {
+    [1, 2, 3].forEach(function (k) {
+      var el = $('#alt' + k);
+      if (el && picks[k]) el.textContent = picks[k] + ' بدل منها.';
+    });
+  }
+
   function openCraving() {
+    ovMode = 'full';
+    paintAlts(pickAlts());
     cravingCounted = false;
     overlay.hidden = false;
     overlay.classList.add('open');
     document.body.classList.add('ov-open');
     showStep(0);
+  }
+  function openBreath() {
+    ovMode = 'breath';
+    paintAlts(pickAlts());
+    cravingCounted = false;
+    overlay.hidden = false;
+    overlay.classList.add('open');
+    document.body.classList.add('ov-open');
+    showStep(1);
   }
   function closeCraving() {
     stopTimer(); stopBreath();
@@ -3570,6 +3763,12 @@ return qrcode;
         line.hidden = true;
       }
     }
+    var doneWrap = $('#ovDoneReason'), doneTxt = $('#ovDoneReasonTxt');
+    if (doneWrap) doneWrap.hidden = !reason;
+    if (doneTxt) doneTxt.textContent = reason || '';
+    var doneLine = $('#ovDoneLine'), doneSub = $('#ovDoneSub');
+    if (doneLine) doneLine.hidden = !!reason;
+    if (doneSub) doneSub.hidden = !!reason;
     $$('.rs-opt').forEach(function (o) {
       o.setAttribute('aria-pressed', o.getAttribute('data-reason') === reason ? 'true' : 'false');
     });
@@ -3577,7 +3776,9 @@ return qrcode;
 
   function openReason(pending) {
     pendingCraving = !!pending;
-    if (rsOwnWrap) rsOwnWrap.hidden = true;
+    if ($('#rsOwn')) $('#rsOwn').hidden = true;
+    if (rsOwnWrap) rsOwnWrap.hidden = false;
+    if (rsInput) rsInput.value = reason || '';
     paintReason();
     rsOverlay.hidden = false;
     rsOverlay.classList.add('open');
@@ -3631,16 +3832,17 @@ return qrcode;
     });
   });
 
-  // first visit: ask for the reason before anything else
-  var reasonSkipped = false;
-  try { reasonSkipped = localStorage.getItem(R_SKIP) === '1'; } catch (e) {}
-  if (!reason && !reasonSkipped) openReason(false);
+  // asked the first time he opens the craving, not on page load
   paintReason();
   $('#ovClose').addEventListener('click', closeCraving);
   $('#ovNext').addEventListener('click', function () { showStep(cur + 1); });
   $('#ovSkip').addEventListener('click', function () { showStep(cur + 1); });
   $('#ovFinish').addEventListener('click', closeCraving);
-  $('#ovAgain').addEventListener('click', function () { showStep(0); });
+  $('#ovAgain').addEventListener('click', function () { showStep(ovMode === 'breath' ? 1 : 0); });
+  $$('[data-alt]').forEach(function (b) {
+    b.addEventListener('click', function () { showStep(cur + 1); });
+  });
+  if ($('#openBreath')) $('#openBreath').addEventListener('click', openBreath);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && overlay.classList.contains('open') && !exitOn) closeCraving();
   });
@@ -3687,6 +3889,106 @@ return qrcode;
     });
   });
   calc();
+
+  /* ================= SMOKE COUNTER ================= */
+  var SM_KEY = 'ba-smoke-today';
+  var smokeBtn = $('#smokeBtn'), smokeCount = $('#smokeCount'), smokeMoney = $('#smokeMoney');
+  var smokeProj = $('#smokeProj'), smokeUndo = $('#smokeUndo'), smokeReset = $('#smokeReset');
+  var smokeFoot = $('#smokeFoot');
+  var smokeN = 0, smokeDate = '', resetArmed = false, resetTimer = null;
+
+  function smokeDay() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function smokeNewDay() {
+    var d = smokeDay();
+    if (d !== smokeDate) { smokeDate = d; smokeN = 0; }
+  }
+  function loadSmoke() {
+    try {
+      var raw = localStorage.getItem(SM_KEY);
+      if (!raw) return 0;
+      var o = JSON.parse(raw);
+      if (!o || o.d !== smokeDay()) return 0;
+      var n = parseInt(o.n, 10);
+      return isFinite(n) && n > 0 ? n : 0;
+    } catch (e) { return 0; }
+  }
+  function saveSmoke(n) {
+    try {
+      if (n > 0) localStorage.setItem(SM_KEY, JSON.stringify({ d: smokeDay(), n: n }));
+      else localStorage.removeItem(SM_KEY);
+    } catch (e) {}
+  }
+  function perCig() { return num(priceEl.value) / 20; }
+  function cnt(n) { return Math.round(n).toLocaleString('en-US'); }
+  function bump(el) {
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+  }
+  function disarmReset() {
+    if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+    resetArmed = false;
+    smokeReset.textContent = 'صفّر اليوم';
+    smokeReset.classList.remove('armed');
+  }
+  function renderSmoke(animate) {
+    var p = perCig();
+    smokeCount.textContent = cnt(smokeN);
+    smokeMoney.textContent = p > 0 ? money(smokeN * p) : '—';
+    if (smokeN > 0 && p > 0) {
+      smokeProj.innerHTML = '<span class="k">لو كل يوم كده:</span><span class="v"><b>' +
+        money(smokeN * p * 30) + '</b> في الشهر \u00b7 <b>' + money(smokeN * p * 365) + '</b> في السنة</span>';
+    } else if (smokeN > 0) {
+      smokeProj.innerHTML = '<span class="k">لو كل يوم كده:</span><span class="v"><b>' +
+        cnt(smokeN * 30) + '</b> سيجارة في الشهر \u00b7 <b>' + cnt(smokeN * 365) + '</b> في السنة</span>';
+    } else {
+      smokeProj.textContent = 'كل مرة بتدخن، دوس على الزرار. الرقم بيكبر لوحده.';
+    }
+    smokeFoot.hidden = smokeN <= 0;
+    smokeUndo.hidden = smokeN <= 0;
+    smokeReset.hidden = smokeN <= 0;
+    if (animate) { bump(smokeCount); bump(smokeMoney); }
+  }
+
+  smokeBtn.addEventListener('click', function () {
+    smokeNewDay();
+    smokeN += 1;
+    saveSmoke(smokeN);
+    disarmReset();
+    renderSmoke(true);
+  });
+  smokeUndo.addEventListener('click', function () {
+    if (smokeN > 0) smokeN -= 1;
+    saveSmoke(smokeN);
+    disarmReset();
+    renderSmoke(false);
+  });
+  smokeReset.addEventListener('click', function () {
+    if (!resetArmed) {
+      resetArmed = true;
+      smokeReset.textContent = 'متأكد؟ اضغط تاني';
+      smokeReset.classList.add('armed');
+      resetTimer = setTimeout(disarmReset, 3500);
+      return;
+    }
+    smokeN = 0;
+    saveSmoke(0);
+    disarmReset();
+    renderSmoke(false);
+  });
+  priceEl.addEventListener('input', function () { renderSmoke(false); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    smokeDate = smokeDay();
+    var n = loadSmoke();
+    if (n !== smokeN) { smokeN = n; renderSmoke(false); }
+  });
+  smokeDate = smokeDay();
+  smokeN = loadSmoke();
+  renderSmoke(false);
 
   /* ================= CHALLENGE ================= */
   var CH_KEY = 'ba-challenge';
