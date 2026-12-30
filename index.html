@@ -604,7 +604,7 @@ footer .f-brand{font-size:14px;font-weight:800;color:var(--ink-soft);margin-bott
 .chal + .chal{margin-top:12px}
 .chal-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .chal-top h3{font-size:16px;font-weight:900;letter-spacing:-.2px;line-height:1.5;color:var(--ink)}
-.chal-state{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--ink-faint)}
+.chal-state{flex:0 1 auto;min-width:0;max-width:62%;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chal-state.on{color:var(--accent)}
 .chal-sub{font-size:13px;line-height:1.85;color:var(--ink-soft);margin-top:6px}
 .chal-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -4512,6 +4512,7 @@ return qrcode;
   function renderBuddy() {
     var on = !!stBuddy, live = on && !buddyEdit;
     stateLabel('#buddyState', on);
+    if (on) setTxt('#buddyState', 'بدأ مع ' + stBuddy.name);
     setHidden('#buddyForm', live);
     setHidden('#buddyLive', !live);
     setTxt('#buddyStart', on ? 'احفظ الاسم' : 'ابدأ التحدي');
