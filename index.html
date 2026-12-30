@@ -936,6 +936,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   .breath-phases{margin-top:2px}
   .ov-body{gap:4px;padding:6px 0}
 }
+
+/* ===== hero hook video ===== */
+.hook{margin-top:18px;display:flex;justify-content:center}
+.hook-card{width:min(220px,58vw);border-radius:24px;box-shadow:0 14px 34px rgba(90,58,30,.16)}
+:root[data-theme="dark"] .hook-card{box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.hook-card video{object-fit:cover}
 </style>
 </head>
 <body>
@@ -1047,6 +1053,14 @@ ul,ol{margin:0;padding:0;list-style:none}
       <span class="eyebrow"><span class="dot"></span>موقعك للبداية من جديد</span>
       <h1>حياتك تستحق<br><span class="grad">فرصة تانية</span></h1>
       <p class="sub">مش محاضرة، ومش كلام كبير. خطوات صغيرة تقدر تعملها دلوقتي، من غير لوم ومن غير ضغط.</p>
+
+      <div class="hook">
+        <div class="vid-card hook-card">
+          <video id="hookVideo" playsinline muted autoplay loop preload="metadata" controls controlslist="nodownload" aria-label="فيديو قصير">
+            <source src="hook.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
 
       <div class="hero-actions">
         <a class="btn btn-primary" href="#day24">
@@ -1786,7 +1800,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       <div class="ov-time-cap">الوقت الباقي</div>
       <div class="ov-time"><span id="t1">01:00</span></div>
       <div class="prog" style="width:100%"><i id="p1"></i></div>
-      <p class="ov-alt">مش عارف؟ <span class="alt-txt" id="alt1">اغسل وشك بميه ساقعة بدل منها.</span> <button class="alt-go" type="button" data-alt>عملته</button></p>
+      <p class="ov-alt">مش عارف؟ <span class="alt-txt" id="alt1">مكالمة قصيرة لحد بدل منها.</span> <button class="alt-go" type="button" data-alt>عملته</button></p>
     </div>
 
     <!-- step 2: breathing -->
@@ -1800,7 +1814,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       </div>
       <div class="breath-phases"><span id="phIn" class="on">شهيق</span><span id="phOut">زفير</span></div>
       <div class="ov-time"><span id="t2">01:00</span></div>
-      <p class="ov-alt">مش عارف؟ <span class="alt-txt" id="alt2">اقفل عينيك واسمع حاجة بتحبها دقيقة بدل منها.</span> <button class="alt-go" type="button" data-alt>عملته</button></p>
+      <p class="ov-alt">مش عارف؟ <span class="alt-txt" id="alt2">كوباية ميه أو شاي بدل منها.</span> <button class="alt-go" type="button" data-alt>عملته</button></p>
     </div>
 
     <!-- step 3: walk -->
@@ -1809,7 +1823,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       <p class="ov-desc">امشي في الأوضة، انزل الشارع، أو اطلع السلّم. الحركة بتقطع حلقة الرغبة.</p>
       <div class="walk-art"><svg><use href="#i-walk"/></svg></div>
       <div class="ov-time"><span id="t3">01:00</span></div>
-      <p class="ov-alt">مش عارف؟ <span class="alt-txt" id="alt3">قف مكانك وحرّك رجليك دقيقة بدل منها.</span> <button class="alt-go" type="button" data-alt>عملته</button></p>
+      <p class="ov-alt">مش عارف؟ <span class="alt-txt" id="alt3">شوية بعيد عن مكان التدخين بدل منها.</span> <button class="alt-go" type="button" data-alt>عملته</button></p>
     </div>
 
     <!-- done -->
